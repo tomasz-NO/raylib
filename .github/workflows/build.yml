@@ -1,0 +1,21 @@
+name: Build 3DS Game
+
+on: [push, workflow_dispatch]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container: devkitpro/devkitarm:latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Compile 3DSX
+        run: make
+
+      - name: Upload 3DSX file
+        uses: actions/upload-artifact@v4
+        with:
+          name: 3ds-pong
+          path: "*.3dsx"
